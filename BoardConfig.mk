@@ -138,6 +138,12 @@ AERA_EXCLUDE_DEFAULT_USB_INIT := true
 # init.recovery.qcom.rc me insmod hote hain, WLAN decrypt ke baad.
 AERA_LOAD_VENDOR_BOOT_MODULES := true
 
+# Generic (GKI) ramdisk root me /vendor ek symlink hota hai jo recovery root ki
+# real vendor directory se rsync me conflict karta hai
+# ("could not make way for new symlink: root/vendor"). AERA ka built-in fix
+# use symlink ko real directory bana deta hai.
+OF_MANUAL_ROOT_VENDOR_ERROR_FIX := 1
+
 # Crypto
 AERA_INCLUDE_CRYPTO := true
 AERA_INCLUDE_CRYPTO_FBE := true
