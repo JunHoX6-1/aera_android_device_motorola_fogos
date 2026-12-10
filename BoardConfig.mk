@@ -62,6 +62,10 @@ BOARD_KERNEL_CMDLINE += androidboot.hab.product=fogos androidboot.hab.cid=50 and
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PREBUILT_PATH)/modules.load.recovery))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_PREBUILT_PATH)/modules/,$(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD))
+# Haptics modules recovery ramdisk me (vendor_modules me hain, recovery list me nahi)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(KERNEL_PREBUILT_PATH)/vendor_modules/leds-qpnp-vibrator-ldo.ko \
+    $(KERNEL_PREBUILT_PATH)/vendor_modules/ldo_vibrator_mmi.ko
 BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 ALLOW_MISSING_DEPENDENCIES := true
 
@@ -159,17 +163,11 @@ TARGET_RECOVERY_DEVICE_MODULES += \
     libboot_control_qti \
     libion \
     libdrm \
-    libdisplayconfig.qti \
-    libxml2 \
-    vendor.display.config@1.0 \
-    vendor.display.config@2.0
+    libxml2
 
 RECOVERY_LIBRARY_SOURCE_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/libion.so \
-    $(TARGET_OUT_SHARED_LIBRARIES)/libxml2.so \
-    $(TARGET_OUT_SYSTEM_EXT_SHARED_LIBRARIES)/libdisplayconfig.qti.so \
-    $(TARGET_OUT_SYSTEM_EXT_SHARED_LIBRARIES)/vendor.display.config@1.0.so \
-    $(TARGET_OUT_SYSTEM_EXT_SHARED_LIBRARIES)/vendor.display.config@2.0.so
+    $(TARGET_OUT_SHARED_LIBRARIES)/libxml2.so
 
 # AVB
 BOARD_AVB_ENABLE := true

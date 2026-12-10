@@ -35,7 +35,10 @@ JunHoX6-1 local manifests (branch `17`) ya apne org ke trees use karo:
 
 ## Notes
 
-- Fingerprint unlock abhi disabled hai (`AERA_SUPPORT_FINGERPRINT := 0`); G34 ka fingerprint stack baad me port hoga.
+- Sab JunHoX6-1 trees ke against verify kiya gaya hai: sm6375-common (BoardConfigCommon, fstab, recovery rc), fogos ROM tree (lineage-24.0), fogos-kernel prebuilts (modules.load.recovery, 123 GKI modules), proprietary vendor repos (qseecomd + keymaster libs confirmed).
+- `libdisplayconfig.qti` / `vendor.display.config@*` fogos vendor dump me nahi hain, isliye tree se hata diye gaye hain (rhodep AERA tree me the).
+- Touch driver (goodix gt9916S) GKI kernel me built-in hai — modules list me nahi, aur ofox jaisa hi behaviour.
+- Fingerprint unlock abhi disabled hai (`AERA_SUPPORT_FINGERPRINT := 0`); G34 ka stack goodix hai: `android.hardware.biometrics.fingerprint@2.1-goodixservice` + `fingerprint.goodix.default.so` + `libgoodixhwfingerprint.so` — baad me port hoga.
 - Keymaster/gatekeeper/vibrator vendor libs tree me bundled nahi hain; `device.mk` vendor dump se qseecomd + keymaster libs copy karta hai (ofox pattern).
 - Recovery ramdisk vendor_boot me banta hai (GKI, boot header v4) — boot.img recovery nahi hai is device par.
 
