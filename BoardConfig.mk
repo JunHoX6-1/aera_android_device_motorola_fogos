@@ -134,8 +134,8 @@ AERA_SCREEN_BLANK_ON_BOOT := true
 # USB & Fastbootd (AERA_EXCLUDE_DEFAULT_USB_INIT disabled taaki ADB zinda rahe)
 AERA_EXCLUDE_DEFAULT_USB_INIT := true
 
-# Kernel module loading for touch, battery etc (GKI prebuilts)
-AERA_LOAD_VENDOR_MODULES := $(shell echo "$(shell ls $(KERNEL_PREBUILT_PATH)/modules 2>/dev/null)")
+# GKI modules init khud load karta hai (modules.load.recovery se); haptics
+# init.recovery.qcom.rc me insmod hote hain, WLAN decrypt ke baad.
 AERA_LOAD_VENDOR_BOOT_MODULES := true
 
 # Crypto
