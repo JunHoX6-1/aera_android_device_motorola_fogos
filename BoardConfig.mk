@@ -1,6 +1,6 @@
 # Platform
 DEVICE_PATH := device/motorola/fogos
-KERNEL_PREBUILT_PATH := device/motorola/fogos-kernel/6.1
+KERNEL_PREBUILT_PATH := $(DEVICE_PATH)/prebuilt/6.1
 
 TARGET_BOARD_PLATFORM := blair
 OVERRIDE_QCOM_HARDWARE_VARIANT := sm6375-6.1
