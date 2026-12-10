@@ -140,8 +140,10 @@ AERA_LOAD_VENDOR_BOOT_MODULES := true
 
 # Generic (GKI) ramdisk root me /vendor ek symlink hota hai jo recovery root ki
 # real vendor directory se rsync me conflict karta hai
-# ("could not make way for new symlink: root/vendor"). AERA ka built-in fix
-# use symlink ko real directory bana deta hai.
+# ("could not make way for new symlink: root/vendor"). Rsync se /root/vendor
+# exclude karo taaki tree ki apni vendor directory preserve rahe, aur AERA ka
+# built-in fix bhi on rakho (symlink ko real directory bana deta hai).
+BOARD_RECOVERY_ROOT_RSYNC_EXCLUDE := vendor
 OF_MANUAL_ROOT_VENDOR_ERROR_FIX := 1
 
 # Crypto

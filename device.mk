@@ -87,4 +87,4 @@ PRODUCT_PACKAGES += \
     qcom_decrypt \
     qcom_decrypt_fbe
 
-# qseecomd + keymaster libs are bundled in recovery/root/system (self-contained tree)
+# qseecomd + keymaster libs are bundled in recovery/root/vendor (self-contained tree)

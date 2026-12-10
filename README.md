@@ -2,7 +2,7 @@
 
 Base: Akkyhere ka rhodep AERA tree, fogos (Moto G34 5G, SM6375/blair, Linux 6.1 GKI) par ported.
 **Self-contained tree** (rhodep ki tarah): kernel prebuilts (`prebuilt/6.1/`) aur
-qseecomd + keymaster libs (`recovery/root/system/`) tree ke andar bundled hain.
+qseecomd + keymaster libs (`recovery/root/vendor/`) tree ke andar bundled hain.
 Sirf ye repo chahiye — koi alag kernel/vendor repo nahi.
 
 ## Device specification
@@ -39,7 +39,7 @@ AERA sources (`AERA-Recovery/android_manifest`, branch `aera-16.0`) ke baad bas 
 - `libdisplayconfig.qti` / `vendor.display.config@*` fogos vendor dump me nahi hain, isliye tree se hata diye gaye hain (rhodep AERA tree me the).
 - Touch driver (goodix gt9916S) GKI kernel me built-in hai — modules list me nahi, aur ofox jaisa hi behaviour.
 - Fingerprint unlock abhi disabled hai (`AERA_SUPPORT_FINGERPRINT := 0`); G34 ka stack goodix hai: `android.hardware.biometrics.fingerprint@2.1-goodixservice` + `fingerprint.goodix.default.so` + `libgoodixhwfingerprint.so` — baad me port hoga.
-- qseecomd + keymaster libs tree me bundled hain (`recovery/root/system/`) — decryption ke liye vendor dump ki zaroorat nahi.
+- qseecomd + keymaster libs tree me bundled hain (`recovery/root/vendor/`) — decryption ke liye vendor dump ki zaroorat nahi.
 - Recovery ramdisk vendor_boot me banta hai (GKI, boot header v4) — boot.img recovery nahi hai is device par.
 
 **Build Command** (AERA-Recovery/android_manifest, branch `aera-16.0`)
