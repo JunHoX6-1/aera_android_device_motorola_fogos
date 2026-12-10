@@ -1,7 +1,7 @@
 # Inherit from common AOSP config
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
-# Inherit virtual_ab_ota product
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch.mk)
+# GKI device: virtual A/B with the recovery ramdisk in vendor_boot
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -11,6 +11,16 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_TARGET_VNDK_VERSION := 33
 PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+# AERA core settings
+AERA_DEFAULT_LANGUAGE     := en
+AERA_USE_TOOLBOX          := true
+AERA_INCLUDE_NTFS_3G      := true
+AERA_INCLUDE_REPACKTOOLS  := true
+AERA_INCLUDE_LIBRESETPROP := true
+AERA_EXTRA_LANGUAGES      := true
+AERA_EXCLUDE_APEX         := true
+AERA_INCLUDE_FASTBOOTD    := true
 
 ifeq ($(AERA_ENABLE_MOBILE_DATA),1)
 PRODUCT_PACKAGES += aera-cellular-provider
@@ -87,7 +97,3 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/sm6375-common/proprietary/vendor/lib64/libkeymasterutils.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libkeymasterutils.so \
     vendor/motorola/sm6375-common/proprietary/vendor/lib64/libqtikeymaster4.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libqtikeymaster4.so
 endif
-
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/recovery/root/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
-    $(DEVICE_PATH)/recovery/root/init.recovery.usb.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.usb.rc

@@ -100,6 +100,19 @@ VENDOR_SECURITY_PATCH := 2099-12-31
 PLATFORM_VERSION := 99.87.36
 PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 
+# AERA UI & services (garnet-style)
+AERA_THEME := portrait_mdpi
+RECOVERY_SDCARD_ON_DATA := true
+TARGET_RECOVERY_QCOM_RTC_FIX := true
+AERA_INPUT_BLACKLIST := "hbtp_vm"
+AERA_FRAMERATE := 60
+AERA_USE_LEGACY_BATTERY_SERVICES := true
+AERA_HAS_EDL_MODE := true
+AERA_INCLUDE_LPDUMP := true
+TARGET_USES_LOGD := true
+TARGET_USES_MKE2FS := true
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+
 # Recovery (ramdisk in vendor_boot)
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
@@ -116,16 +129,6 @@ TARGET_USERIMAGES_USE_F2FS := true
 # Fix for copying *.ko
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
-##### TWRP / OrangeFox Flags #####
-AERA_THEME := portrait_mdpi
-RECOVERY_SDCARD_ON_DATA := true
-TARGET_RECOVERY_QCOM_RTC_FIX := true
-AERA_EXTRA_LANGUAGES := true
-AERA_INCLUDE_NTFS_3G := true
-AERA_USE_TOOLBOX := true
-AERA_INCLUDE_RESETPROP := true
-AERA_INCLUDE_REPACKTOOLS := true
-AERA_INPUT_BLACKLIST := "hbtp_vm"
 
 # Display & Backlight Fixes (Moto G34 5G)
 AERA_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
@@ -134,15 +137,6 @@ AERA_MAX_BRIGHTNESS := 4095
 AERA_NO_SCREEN_BLANK := true
 AERA_SCREEN_BLANK_ON_BOOT := true
 
-# Logging & Services
-TARGET_USES_LOGD := true
-TARGET_USES_MKE2FS := true
-AERA_EXCLUDE_APEX := true
-AERA_FRAMERATE := 60
-AERA_USE_LEGACY_BATTERY_SERVICES := true
-AERA_ALLOW_REWRITE_SUPER_METADATA := true
-AERA_INCLUDE_LPDUMP := true
-AERA_HAS_EDL_MODE := true
 
 # USB & Fastbootd (AERA_EXCLUDE_DEFAULT_USB_INIT disabled taaki ADB zinda rahe)
 AERA_EXCLUDE_DEFAULT_USB_INIT := true
@@ -181,10 +175,6 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 # Extras
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
-# Additional AERA Utilities
-AERA_INCLUDE_LIBRESETPROP := true
-AERA_INCLUDE_LOGCAT := true
-AERA_INCLUDE_FASTBOOTD := true
 
 # Security Patch Spoofing for Keymaster Decryption
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
@@ -195,7 +185,9 @@ AERA_USE_EXTREME_COMPRESSION := 1
 
 # Virtual A/B & Prebuilt Kernel Flags
 AERA_NO_BIND_SYSTEM := true
-AERA_SKIP_ADDITIONAL_FSTAB := true
+
+# WLAN modules load after /vendor is decrypted (AERA_ENABLE_WLAN)
+AERA_POST_DECRYPT_MODULES := "cnss_utils.ko cnss_nl.ko cnss_prealloc.ko wlan_firmware_service.ko icnss2.ko wlan.ko"
 
 # Fingerprint (G34 stack port pending; base recovery pehle working lao)
 AERA_SUPPORT_FINGERPRINT := 0

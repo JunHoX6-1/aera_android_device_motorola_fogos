@@ -33,3 +33,6 @@ AERA_LOOP_DEVICE_ERRORS_TO_LOG := 1
 
 # Quick Backups
 AERA_QUICK_BACKUP_LIST := /boot;/vendor_boot;/data;
+
+# lz4 compression for backups
+AERA_USE_LZ4_COMPRESSION := 1

@@ -42,13 +42,22 @@ JunHoX6-1 local manifests (branch `17`) ya apne org ke trees use karo:
 - Keymaster/gatekeeper/vibrator vendor libs tree me bundled nahi hain; `device.mk` vendor dump se qseecomd + keymaster libs copy karta hai (ofox pattern).
 - Recovery ramdisk vendor_boot me banta hai (GKI, boot header v4) — boot.img recovery nahi hai is device par.
 
-**Build Command**
+**Build Command** (AERA-Recovery/android_manifest, branch `aera-16.0`)
 
 ```bash
 ulimit -n 65536
 . build/envsetup.sh
 lunch twrp_fogos-bp2a-eng
-mka adbd bootimage vendorbootimage
+mka adbd vendorbootimage
+```
+
+Local manifest me ye add karo (AERA sync ke baad):
+
+```xml
+<project path="device/motorola/fogos" name="JunHoX6-1/aera_android_device_motorola_fogos" remote="github" revision="refs/heads/aera-16" />
+<project path="device/motorola/fogos-kernel" name="Motorola-Sedona61/android_device_motorola_fogos-kernel" remote="github" revision="refs/heads/lineage-24.0" />
+<project path="vendor/motorola/fogos" name="Motorola-Sedona61/proprietary_vendor_motorola_fogos" remote="github" revision="refs/heads/lineage-24.0" />
+<project path="vendor/motorola/sm6375-common" name="Motorola-Sedona61/proprietary_vendor_motorola_sm6375-common" remote="github" revision="refs/heads/lineage-24.0" />
 ```
 
 Thanks to
